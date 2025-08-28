@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 سكونتي - نور حياتي ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@200;300;400;600;700;900&family=Scheherazade+New:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-hearts">
+                <div class="heart-loader">💖</div>
+                <div class="heart-loader">💕</div>
+                <div class="heart-loader">💗</div>
+            </div>
+            <h2 class="loading-text">جاري تحضير مفاجأة سكونتي...</h2>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- خلفية النجوم والكواكب -->
+    <div class="space-container">
+        <div class="stars layer-1"></div>
+        <div class="stars layer-2"></div>
+        <div class="stars layer-3"></div>
+        <div class="planets">
+            <div class="planet planet-1"></div>
+            <div class="planet planet-2"></div>
+            <div class="planet planet-3"></div>
+        </div>
+        <div class="galaxies">
+            <div class="galaxy galaxy-1"></div>
+            <div class="galaxy galaxy-2"></div>
+        </div>
+        <div class="shooting-stars" id="shootingStars"></div>
+        <div class="nebula nebula-1"></div>
+        <div class="nebula nebula-2"></div>
+    </div>
+    <!-- عداد الزيارات والوقت -->
+    <div class="stats-panel">
+        <div class="stat-item">
+            <span class="stat-icon">⏰</span>
+            <span class="stat-text" id="timeSpent">00:00</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-icon">💕</span>
+            <span class="stat-text" id="heartsCount">0</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-icon">📖</span>
+            <span class="stat-text" id="quotesCount">1</span>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="container">
+        <!-- العنوان مع تأثيرات ثلاثية الأبعاد -->
+        <header class="header">
+            <div class="title-container">
+                <h1 class="main-title" id="mainTitle">
+                    <span class="title-letter">س</span>
+                    <span class="title-letter">ك</span>
+                    <span class="title-letter">و</span>
+                    <span class="title-letter">ن</span>
+                    <span class="title-letter">ت</span>
+                    <span class="title-letter">ي</span>
+                    <span class="heart-icon">💖</span>
+                </h1>
+                <div class="title-shadow">سكونتي</div>
+            </div>
+            <p class="subtitle">
+                <span class="typing-text" id="typingText"></span>
+                <span class="cursor">|</span>
+            </p>
+            <div class="subtitle-particles"></div>
+        </header>
+
+        <!-- البطاقة الرئيسية مع تأثيرات متقدمة -->
+        <div class="main-card" id="mainCard">
+            <div class="card-glow"></div>
+            <div class="card-content">
+                <div class="quote-section">
+                    <div class="quote-decoration top"></div>
+                    <p class="love-quote" id="loveQuote">
+                        انتِ القمر اللي ينور ليلي، والشمس اللي تدفي قلبي
+                    </p>
+                    <div class="quote-decoration bottom"></div>
+                </div>
+                
+                <div class="quote-metadata">
+                    <div class="quote-number">
+                        <span id="currentQuote">1</span> من <span id="totalQuotes">20</span>
+                    </div>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+            
+            <!-- تأثيرات ثلاثية الأبعاد -->
+            <div class="card-effects">
+                <div class="floating-element element-1">✨</div>
+                <div class="floating-element element-2">🌟</div>
+                <div class="floating-element element-3">💫</div>
+                <div class="floating-element element-4">⭐</div>
+            </div>
+        </div>
+
+        <!-- أزرار تفاعلية متقدمة -->
+        <div class="controls-section">
+            <div class="main-controls">
+                <button class="control-btn btn-primary" onclick="changeQuote()" id="nextQuoteBtn">
+                    <div class="btn-content">
+                        <span class="btn-icon">📝</span>
+                        <span class="btn-text">عبارة جديدة</span>
+                    </div>
+                    <div class="btn-ripple"></div>
+                </button>
+
+                <button class="control-btn btn-hearts" onclick="createHeartShower()" id="heartsBtn">
+                    <div class="btn-content">
+                        <span class="btn-icon">💕</span>
+                        <span class="btn-text">مطر قلوب</span>
+                    </div>
+                    <div class="btn-ripple"></div>
+                </button>
+
+                <button class="control-btn btn-surprise" onclick="showSurprise()" id="surpriseBtn">
+                    <div class="btn-content">
+                        <span class="btn-icon">🎁</span>
+                        <span class="btn-text">مفاجأة</span>
+                    </div>
+                    <div class="btn-ripple"></div>
+                </button>
+            </div>
+
+            <!-- أزرار فرعية -->
+            <div class="secondary-controls">
+                <button class="mini-btn" onclick="toggleAutoPlay()" id="autoPlayBtn" title="تشغيل تلقائي">
+                    <span class="mini-icon">⏯️</span>
+                </button>
+                <button class="mini-btn" onclick="shareQuote()" id="shareBtn" title="مشاركة العبارة">
+                    <span class="mini-icon">📤</span>
+                </button>
+                <button class="mini-btn" onclick="favoriteQuote()" id="favBtn" title="إضافة للمفضلة">
+                    <span class="mini-icon">⭐</span>
+                </button>
+                <button class="mini-btn" onclick="fullscreenMode()" title="ملء الشاشة">
+                    <span class="mini-icon">🔍</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- رسائل خاصة متحركة -->
+        <div class="special-messages">
+            <div class="message-carousel" id="messageCarousel">
+                <div class="carousel-item active">
+                    <div class="message-icon">🌹</div>
+                    <p>كل حرف هنا يحمل قطعة من قلبي لك</p>
+                </div>
+                <div class="carousel-item">
+                    <div class="message-icon">🌙</div>
+                    <p>أنت النجمة التي تضيء سماء حياتي</p>
+                </div>
+                <div class="carousel-item">
+                    <div class="message-icon">☀️</div>
+                    <p>معك كل يوم هو بداية حلم جديد</p>
+                </div>
+            </div>
+            <div class="carousel-dots">
+                <span class="dot active" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+                <span class="dot" onclick="currentSlide(3)"></span>
+            </div>
+        </div>
+
+        <!-- معرض الذكريات التفاعلي -->
+        <div class="memories-gallery" id="memoriesGallery">
+            <h3 class="gallery-title">لحظات جميلة نعيشها معاً 💕</h3>
+            <div class="gallery-grid">
+                <div class="memory-card" data-memory="لقاؤنا الأول">
+                    <div class="memory-icon">👫</div>
+                    <p class="memory-text">اللحظة التي غيرت حياتي</p>
+                </div>
+                <div class="memory-card" data-memory="أول رسالة">
+                    <div class="memory-icon">💌</div>
+                    <p class="memory-text">كلمات لامست قلبي</p>
+                </div>
+                <div class="memory-card" data-memory="يوم خاص">
+                    <div class="memory-icon">🎊</div>
+                    <p class="memory-text">ذكرى لا تنسى</p>
+                </div>
+                <div class="memory-card" data-memory="حلم المستقبل">
+                    <div class="memory-icon">🏰</div>
+                    <p class="memory-text">أحلامنا الجميلة</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- تأثيرات متحركة -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+    <div class="magical-particles" id="magicalParticles"></div>
+    <div class="love-bubbles" id="loveBubbles"></div>
+
+    <!-- نافذة المفاجآت -->
+    <div class="surprise-modal" id="surpriseModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeSurprise()">&times;</span>
+            <div class="surprise-content" id="surpriseContent">
+                <!-- يتم ملؤها بـ JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة المشاركة -->
+    <div class="share-modal" id="shareModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeShare()">&times;</span>
+            <h3>شارك هذه العبارة الجميلة</h3>
+            <div class="share-options">
+                <button class="share-btn whatsapp" onclick="shareToWhatsApp()">
+                    <span class="share-icon">📱</span>
+                    واتساب
+                </button>
+                <button class="share-btn copy" onclick="copyQuote()">
+                    <span class="share-icon">📋</span>
+                    نسخ النص
+                </button>
+                <button class="share-btn download" onclick="downloadQuote()">
+                    <span class="share-icon">⬇️</span>
+                    تحميل صورة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- مؤشر التحميل للمفاجآت -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner-hearts">
+                <div class="spinner-heart">💖</div>
+                <div class="spinner-heart">💕</div>
+                <div class="spinner-heart">💗</div>
+            </div>
+            <p>جاري تحضير المفاجأة...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
